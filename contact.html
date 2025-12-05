@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Uganda Bet Winners | Start Winning Today</title>
+    <meta name="description" content="Contact Uganda Bet Winners to get your VIP betting ticket. Join our WhatsApp community for honest, transparent football predictions.">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        /* --- INTERNAL CSS FOR CONTACT PAGE STRUCTURE --- */
+        .contact-section {
+            padding: 100px 0 60px; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center; 
+            background: linear-gradient(to right, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.3));
+        }
+
+        .contact-layout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            gap: 40px;
+            position: relative;
+        }
+
+        /* --- LEFT COLUMN --- */
+        .contact-info { flex: 1; max-width: 600px; z-index: 2; }
+        .contact-title { font-size: 3.5rem; font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 10px; }
+        .contact-subtitle { font-size: 1.2rem; color: var(--color-primary); margin-bottom: 15px; font-weight: bold; }
+        .contact-desc { font-size: 0.95rem; color: #cccccc; margin-bottom: 30px; max-width: 480px; line-height: 1.6; }
+        .contact-btn-group { display: flex; gap: 15px; margin-bottom: 50px; }
+
+        /* "What to Expect" Box */
+        .expect-box {
+            background-color: rgba(15, 15, 15, 0.95);
+            border: 1px solid var(--color-primary);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .expect-title { color: #fff; font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; }
+        .expect-list { list-style: none; margin-bottom: 25px; }
+        .expect-list li { color: #e0e0e0; margin-bottom: 10px; font-size: 1rem; }
+
+        /* --- RIGHT COLUMN --- */
+        .contact-visuals {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 100%;
+        }
+
+        .player-img-desktop {
+            max-width: 120%; 
+            width: 550px;
+            height: auto;
+            mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+            margin-bottom: -90px; 
+            position: relative;
+            z-index: 1;
+            margin-top: -80px; 
+        }
+        
+        .player-img-mobile { display: none; width: 100%; max-width: 400px; margin: 20px auto; }
+
+        .vip-ticket-container { text-align: center; position: relative; z-index: 10; margin-top: 40px; }
+        .vip-title { color: #fff; text-transform: uppercase; font-weight: bold; margin-bottom: 15px; letter-spacing: 1px; }
+
+        /* TICKET PREVIEW BOX */
+        .ticket-preview {
+            width: 320px;
+            height: 200px;
+            background-color: #0d0d0d;
+            border: 2px solid #2a3b4c; 
+            border-radius: 12px;
+            padding: 5px; 
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .ticket-img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+
+        /* --- BUTTONS --- */
+        .btn-gold-solid { background-color: var(--color-primary); color: #000; border: 1px solid var(--color-primary); }
+        .btn-gold-solid:hover { background-color: #d4a000; }
+        .btn-transparent { background-color: rgba(0,0,0,0.5); color: #fff; border: 1px solid #fff; }
+        .btn-transparent:hover { background-color: #fff; color: #000; }
+        .btn-whatsapp-full { width: 100%; background-color: var(--color-primary); color: #000; font-weight: bold; padding: 12px; font-size: 1rem; }
+        .btn-blue { background-color: #2d6da3; color: #fff; padding: 12px 50px; text-transform: uppercase; font-weight: bold; font-size: 0.9rem; letter-spacing: 1px; border: none; border-radius: 4px; }
+        .btn-blue:hover { background-color: #004494; }
+
+        @media (min-width: 901px) { .contact-info { margin-top: -200px; } }
+
+        @media (max-width: 900px) {
+            .contact-section { padding-top: 100px; height: auto; align-items: flex-start; }
+            .contact-layout { flex-direction: column; gap: 30px; }
+            .contact-info { width: 100%; max-width: 100%; margin-top: 0; }
+            .contact-title { font-size: 2.2rem; }
+            .contact-btn-group { flex-direction: column; width: 100%; gap: 10px; margin-bottom: 20px; }
+            .contact-btn-group .btn { width: 100%; }
+            .player-img-desktop { display: none; }
+            .player-img-mobile { display: block; }
+            .expect-box { width: 100%; max-width: 100%; }
+            .contact-visuals { width: 100%; padding-top: 0; }
+            .vip-ticket-container { margin-top: 10px; width: 100%; }
+            .ticket-preview { max-width: 100%; height: auto; aspect-ratio: 16/10; }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo" aria-label="uganda bet winners home">
+                <img src="images/logo.jpg" alt="uganda bet winners logo" class="logo-img">
+                <span class="company-name"><span class="gold-text">UGANDA</span> BET WINNERS</span>
+            </a>
+            <nav class="main-nav" aria-label="main navigation" id="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="updates.html" class="nav-link">Updates</a></li>
+                    <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                    <li><a href="contact.html" class="nav-link current">Contact</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon" aria-label="shopping cart"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+            <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" id="menu-toggle">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-section">
+            <div class="container contact-layout">
+                
+                <div class="contact-info">
+                    <h1 class="contact-title">Ready to Start Winning?</h1>
+                    <p class="contact-subtitle">Your inbox is open.</p>
+                    <p class="contact-desc">Whether you're a new client wanting to know how to join today, subscription prices, or retrieving recovered lost tickets, our team is armed before and ready. Give us a shout to help.</p>
+                    
+                    <div class="contact-btn-group">
+                        <a href="pricing.html" class="btn btn-gold-solid btn-clickable">Get Today's VIP Ticket</a>
+                        <a href="results.html" class="btn btn-transparent btn-clickable">See Our Winning Record</a>
+                    </div>
+
+                    <img src="images/hero.png" alt="Player celebrating" class="player-img-mobile">
+
+                    <div class="expect-box">
+                        <h3 class="expect-title">What to expect:</h3>
+                        <ul class="expect-list">
+                            <li>1. WhatsApp us your interest</li>
+                            <li>2. Receive transparent pricing</li>
+                            <li>3. Pay 50% (new members)</li>
+                            <li>4. Get today's VIP ticket</li>
+                            <li>5. Win together</li>
+                        </ul>
+                        <a href="https://wa.me/256xxxxxxxxx" class="btn btn-whatsapp-full btn-clickable">
+                            WhatsApp Us Now: +256XXXXXXX
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-visuals">
+                    <img src="images/hero.png" alt="Player celebrating" class="player-img-desktop">
+
+                    <div class="vip-ticket-container">
+                        <h4 class="vip-title">TODAY'S VIP TICKET</h4>
+                        <div class="ticket-preview">
+                             <img src="images/preview.jpg" alt="Betting interface preview" class="ticket-img">
+                        </div>
+                        <button class="btn btn-blue btn-clickable">VIEW BET SLIP</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col footer-branding">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="uganda bet winners logo">
+                </div>
+                <div class="footer-info footer-info-mobile-fix">
+                    <div class="company-name-wrapper">
+                         <span class="company-name"><span class="gold-text">UGANDA</span> BET WINNERS</span>
+                         <span class="copyright">©2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-motto">
+                <p>Transparent, Honest, Winning Together</p>
+            </div>
+            
+            <nav class="footer-col footer-nav" aria-label="footer navigation">
+                <ul>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="privacy.html">Privacy policy</a></li>
+                    <li><a href="responsible.html">Responsible gambling</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* =========================================
+   UPDATES & NOTICES PAGE STYLES
+   ========================================= */
+
+/* --- Hero Section Modifications --- */
+/* Force centered text for this specific page to match mockup */
+.hero-content.updates-hero-content {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.hero-text-area.updates-text-area {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    padding-bottom: 20px;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+}
+
+/* Center the Title and Subtitle */
+.updates-text-area .hero-title,
+.updates-text-area .hero-subtitle {
+    text-align: center;
+}
+
+.updates-text-area .hero-subtitle {
+    font-size: 16px;
+    color: #ccc;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Updates Hero Buttons */
+.updates-ctas {
+    justify-content: center;
+    gap: 15px;
+    display: flex;
+}
+
+/* Transparent Gold Button (Mockup style) */
+.btn-transparent-gold {
+    background-color: transparent;
+    color: #f0f0f0;
+    border: 1px solid rgba(249, 199, 0, 0.5); /* Semi-transparent gold border */
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-transparent-gold:hover {
+    border-color: var(--color-primary);
+    background-color: rgba(249, 199, 0, 0.1);
+    color: var(--color-primary);
+}
+
+
+/* --- Notices Grid Section --- */
+.updates-grid-section {
+    padding: 60px 0;
+    background-color: transparent; /* Allows main bg to show through */
+}
+
+.section-title {
+    color: #f0f0f0;
+    font-size: 24px;
+    margin-bottom: 30px;
+    font-weight: bold;
+    /* On mobile, title aligns left in mockup, but section headers usually readable better centered or left. 
+       Mockup shows left align for section title on Desktop. */
+    text-align: left; 
+}
+
+/* Grid Layout */
+.notices-grid {
+    display: grid;
+    /* Default to 1 column (Mobile) */
+    grid-template-columns: 1fr; 
+    gap: 20px;
+}
+
+/* --- Notice Card Design --- */
+.notice-card {
+    background-color: rgba(18, 18, 18, 0.95); /* Very dark, slightly transparent */
+    border: 1px solid rgba(249, 199, 0, 0.3); /* Subtle Gold Border */
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    position: relative;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.notice-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+/* Icon Box (Left Side) */
+.notice-icon-box {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background-color: #f0f0f0; /* White/Light Grey background */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notice-icon-box i {
+    font-size: 28px;
+    color: #333; /* Dark icon */
+}
+/* Specific colors for icons to match vibes */
+.fa-handshake { color: #d4a017; } /* Goldish */
+.fa-chart-line { color: #28a745; } /* Green */
+.fa-calendar-alt { color: #333; }
+
+/* Content Area */
+.notice-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Right Tag */
+.notice-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--color-primary);
+    background-color: rgba(249, 199, 0, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    border: 1px solid var(--color-primary);
+}
+
+.notice-title {
+    color: #f0f0f0;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    padding-right: 70px; /* Space for the tag */
+}
+
+.notice-desc {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.notice-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #666;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+    margin-top: auto; /* Push to bottom */
+}
+
+
+/* =========================================
+   RESPONSIVE QUERIES
+   ========================================= */
+
+/* Desktop Layout (Matches the Desktop Mockup) */
+@media (min-width: 901px) {
+    .notices-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 Columns */
+        gap: 30px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+}
+
+/* Mobile Layout adjustments */
+@media (max-width: 768px) {
+    .hero-content.updates-hero-content {
+        align-items: center; /* Ensure centering on mobile */
+    }
+    
+    .hero-text-area.updates-text-area {
+        text-align: center; /* Ensure centering on mobile */
+    }
+
+    .updates-ctas {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .notice-card {
+        padding: 15px;
+    }
+    
+    .notice-icon-box {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .notice-icon-box i {
+        font-size: 24px;
+    }
+}

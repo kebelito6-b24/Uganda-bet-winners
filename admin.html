@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Uganda Bet Winners</title>
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <header class="admin-mobile-header">
+        <div class="container mobile-header-content">
+            <div class="admin-brand">
+                <img src="images/logo.jpg" alt="Logo" class="logo-img">
+                <span class="admin-page-title">Admin Dashboard</span>
+            </div>
+            <button class="menu-toggle" id="admin-menu-toggle" aria-label="Toggle navigation">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="admin-wrapper">
+        
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header desktop-only">
+                <img src="images/logo.jpg" alt="Logo" class="sidebar-logo">
+                <span class="company-name"><span class="gold-text">UGANDA</span> BET WINNERS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-ticket-alt"></i> Today's Ticket</a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> Last Results</a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <li><a href="logout.php" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+            <div class="container">
+                <h1 class="desktop-page-title desktop-only">Admin Dashboard</h1>
+
+                <div class="admin-card">
+                    <h2 class="card-title">1. Post Today's Ticket</h2>
+                    <form class="admin-form" id="form-ticket">
+                        <div class="form-group half-width">
+                            <label>Title section</label>
+                            <input type="text" class="sync-title" placeholder="Enter title">
+                        </div>
+                        <div class="form-group half-width">
+                            <label>Image section</label>
+                            <input type="file" class="file-input sync-image" accept="image/*">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>Description section (Click to Edit)</label>
+                            <div class="editor-trigger" data-target="content-ticket">
+                                <span class="placeholder-text">Click to open rich editor...</span>
+                            </div>
+                            <input type="hidden" id="content-ticket" name="description">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-publish">Publish Ticket</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h2 class="card-title">2. Post Last Game Results</h2>
+                    <form class="admin-form" id="form-results">
+                        <div class="form-group half-width">
+                            <label>Title section</label>
+                            <input type="text" class="sync-title" placeholder="Enter title">
+                        </div>
+                        <div class="form-group half-width">
+                            <label>Image section</label>
+                            <input type="file" class="file-input sync-image" accept="image/*">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>Description section (Click to Edit)</label>
+                            <div class="editor-trigger" data-target="content-results">
+                                <span class="placeholder-text">Click to open rich editor...</span>
+                            </div>
+                            <input type="hidden" id="content-results" name="description">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-publish">Publish Result</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h2 class="card-title">3. Post Updates</h2>
+                    <form class="admin-form" id="form-updates">
+                        <div class="form-group full-width">
+                            <label>Update Title</label>
+                            <input type="text" class="sync-title" placeholder="Enter update headline">
+                        </div>
+                        <div class="form-group half-width">
+                            <label>Thumbnail Image</label>
+                            <input type="file" class="file-input sync-image" accept="image/*">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>Update Content (Click to Edit)</label>
+                            <div class="editor-trigger" data-target="content-updates">
+                                <span class="placeholder-text">Click to write your blog post...</span>
+                            </div>
+                            <input type="hidden" id="content-updates" name="description">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-publish">Publish Update</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="editor-modal" class="editor-modal">
+        <div class="modal-top-bar">
+            <button class="modal-btn modal-exit-btn" id="modal-exit-btn" title="Close (Don't Save)">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-actions">
+                <span class="save-status">Editing Mode</span>
+                <button class="btn btn-primary btn-sm" id="modal-done-btn">Save & Close</button>
+            </div>
+        </div>
+
+        <div class="modal-context-header">
+            <div class="modal-preview-container">
+                <img id="modal-preview-img" src="" alt="Preview" style="display: none;">
+            </div>
+            <h1 id="modal-preview-title" class="modal-preview-title">Untitled Post</h1>
+            <p class="modal-instruction">Writing description for the above section</p>
+        </div>
+
+        <div class="modal-toolbar sticky-toolbar">
+            <input type="file" id="editor-image-upload" accept="image/*" style="display: none;">
+
+            <div class="toolbar-group">
+                <button type="button" data-cmd="bold" title="Bold"><i class="fas fa-bold"></i></button>
+                <button type="button" data-cmd="italic" title="Italic"><i class="fas fa-italic"></i></button>
+                <button type="button" data-cmd="underline" title="Underline"><i class="fas fa-underline"></i></button>
+            </div>
+            <div class="toolbar-group">
+                <button type="button" data-cmd="justifyLeft" title="Left"><i class="fas fa-align-left"></i></button>
+                <button type="button" data-cmd="justifyCenter" title="Center"><i class="fas fa-align-center"></i></button>
+                <button type="button" data-cmd="justifyRight" title="Right"><i class="fas fa-align-right"></i></button>
+            </div>
+            <div class="toolbar-group">
+                <button type="button" data-cmd="insertUnorderedList" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+                <button type="button" data-cmd="insertOrderedList" title="Number List"><i class="fas fa-list-ol"></i></button>
+            </div>
+            <div class="toolbar-group">
+                <button type="button" id="cmd-link" title="Insert Link"><i class="fas fa-link"></i></button>
+                
+                <button type="button" id="cmd-image-url" title="Insert Image via Link">
+                    <i class="fas fa-link" style="font-size: 10px; margin-right: -2px;"></i><i class="fas fa-image"></i>
+                </button>
+                
+                <button type="button" id="cmd-image-upload" title="Upload Image from Device">
+                    <i class="fas fa-upload"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="modal-editor-content" contenteditable="true" id="rich-text-area"></div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col footer-branding">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="uganda bet winners logo">
+                </div>
+                <div class="footer-info footer-info-mobile-fix">
+                    <div class="company-name-wrapper">
+                         <span class="company-name"><span class="gold-text">UGANDA</span> BET WINNERS</span>
+                         <span class="copyright">©2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-motto">
+                <p>Transparent, Honest, Winning Together</p>
+            </div>
+            
+            <nav class="footer-col footer-nav" aria-label="footer navigation">
+                <ul>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/privacy">Privacy policy</a></li>
+                    <li><a href="/responsible-gambling">Responsible gambling</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Mobile Menu Logic
+            const menuToggle = document.getElementById('admin-menu-toggle');
+            const sidebar = document.getElementById('admin-sidebar');
+            if(menuToggle && sidebar) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                    const isExpanded = sidebar.classList.contains('active');
+                    menuToggle.setAttribute('aria-expanded', isExpanded);
+                    menuToggle.style.borderColor = isExpanded ? 'var(--color-primary)' : 'rgba(255,255,255,0.3)';
+                });
+            }
+
+            // 2. RICH EDITOR SYSTEM
+            const modal = document.getElementById('editor-modal');
+            const exitBtn = document.getElementById('modal-exit-btn');
+            const doneBtn = document.getElementById('modal-done-btn');
+            const textArea = document.getElementById('rich-text-area');
+            const modalTitle = document.getElementById('modal-preview-title');
+            const modalImg = document.getElementById('modal-preview-img');
+            
+            let currentHiddenInput = null;
+
+            // Open Modal Logic
+            document.querySelectorAll('.editor-trigger').forEach(trigger => {
+                trigger.addEventListener('click', function() {
+                    const form = this.closest('.admin-form');
+                    const titleInput = form.querySelector('.sync-title');
+                    const imageInput = form.querySelector('.sync-image');
+                    const targetId = this.getAttribute('data-target');
+                    currentHiddenInput = document.getElementById(targetId);
+
+                    modalTitle.innerText = titleInput.value || "Untitled Post";
+                    
+                    if (imageInput.files && imageInput.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            modalImg.src = e.target.result;
+                            modalImg.style.display = 'block';
+                        }
+                        reader.readAsDataURL(imageInput.files[0]);
+                    } else {
+                        modalImg.style.display = 'none';
+                    }
+
+                    textArea.innerHTML = currentHiddenInput.value;
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    history.pushState({editorOpen: true}, "Editor", "#editor");
+                });
+            });
+
+            // Close Modal Logic
+            const closeModal = () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+                currentHiddenInput = null;
+            };
+
+            exitBtn.addEventListener('click', () => {
+                if(history.state && history.state.editorOpen) history.back();
+                else closeModal();
+            });
+
+            doneBtn.addEventListener('click', () => {
+                if(currentHiddenInput) {
+                    currentHiddenInput.value = textArea.innerHTML;
+                    const trigger = document.querySelector(`.editor-trigger[data-target="${currentHiddenInput.id}"] .placeholder-text`);
+                    if(trigger) trigger.innerText = "Content added (Click to edit)";
+                }
+                if(history.state && history.state.editorOpen) history.back();
+                else closeModal();
+            });
+
+            window.addEventListener('popstate', () => {
+                if (modal.classList.contains('active')) closeModal();
+            });
+
+            // Toolbar Commands
+            document.querySelectorAll('.modal-toolbar button[data-cmd]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.execCommand(btn.dataset.cmd, false, null);
+                });
+            });
+
+            // --- LINK & IMAGE LOGIC ---
+            
+            // 1. Text Link
+            document.getElementById('cmd-link').addEventListener('click', () => {
+                const url = prompt("Enter URL:");
+                if(url) document.execCommand('createLink', false, url);
+            });
+            
+            // 2. Image via URL Link
+            document.getElementById('cmd-image-url').addEventListener('click', () => {
+                const url = prompt("Enter Image URL:");
+                if(url) document.execCommand('insertImage', false, url);
+            });
+
+            // 3. Image via Device Upload
+            const uploadBtn = document.getElementById('cmd-image-upload');
+            const fileInput = document.getElementById('editor-image-upload');
+
+            if(uploadBtn && fileInput) {
+                uploadBtn.addEventListener('click', () => {
+                    fileInput.click();
+                });
+
+                fileInput.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const file = this.files[0];
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            const imgHtml = `<img src="${e.target.result}" style="max-width:100%; height:auto; display:block; margin: 10px 0;">`;
+                            document.execCommand('insertHTML', false, imgHtml);
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    }
+                    this.value = '';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

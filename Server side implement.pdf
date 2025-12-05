@@ -1,0 +1,28 @@
+You're a professional backend developer and full stack developer and frontend designer here's my vision for the website, help me bring it to life 
+
+NB: I have also realised that when creating new pages you usually suck at creating the desktop version which just looks like a clone of the mobile version on a big screen, please make sure desktop looks like a desktop version, mobile view looks like mobile version view, don't repeat the mistake 
+
+All contents published through the post updates/blog section can be accessed by the web visitors on the "updates and notification page(updates.html)" where a user clicks the specific update and it displays on a dedicated server page(design a visually appealing one based off my current site),  the admin can only delete, view or edit contents published through the "3.post updates/blog" from the notifications on the drop down on mobile view or side bar on the desktop view of the admin panel, 
+All posts published throught "2. Previous games" can be accessed by users through "see our winning records", "view last games" boxes, and can be viewed or edited by the admin from the "last results" drop down of mobile view or side bar on desktop from the admin panel, the same applies for 1.Post today's VIP ticket which can be accessed through the get today's ticket on the homepage through the homepage which leads to a dedicated page(design one that's visually appealing based off the current website) containing the details posted by the admin, and the admin can only view, edit or modify it from today's ticket on the drop down on mobile view or side bar on desktop view
+
+
+You see in the updates.html/.css file 
+I like how those content are displayed, I want all contents published through the "3.Post updates/blog" should have their own look exactly like those in the current designs of the content in the current updates page but all the icons, titles etc and those buttons in gold be generated automatically based on what the content is about etc
+
+(Design a visual appealing login form based off the current website)
+Now in the homepage, I want the login/register button to be accessed by the owner of the website but can't be seen by web visitors, and when the admin clicks on it, its where they register to have access to the admin panel, only one account can be created.
+Also make sure all header elements are linked in each file
+Home is linked to index.html
+Updates is linked to updates.html
+Pricing is linked to pricing.html
+Contact is linked to contact.html
+About is linked to about.html
+Privacy policy is linked to privacy.btml
+Responsible gambling linked to responsible.html
+
+Remember, I just want to copy and paste entire files not snippets to stitch to my current page eg edit  directly on the index.html, main.css etc so that I can just copy it entirely and just paste it to my current page to overwrite
+Consider easy maintainability, scalability and security
+make it secure and strong against attacks or bots and organize the codes for easy accessibility, update,  maintaining faster loading time, optimized for both SEO/AI/ GEO
+I tell, show or teach me what I might need to know, and how I can securely host it through GitHub and other free hosting sites, and options of when I am ready to use a premium hosting sites as well as how to get free domain or paid
+
+Go step by step as I am a beginner

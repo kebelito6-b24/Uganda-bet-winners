@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Uganda Bet Winners | Simple, Honest Pricing</title>
+    <meta name="description" content="Transparent pricing for VIP betting tips. No hidden charges, just honest rates for new and returning members.">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        /* --- PRICING PAGE SPECIFIC CSS --- */
+        .pricing-section {
+            padding: 120px 20px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7)); 
+        }
+
+        .pricing-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 60px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+            font-family: var(--font-stack);
+        }
+
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            width: 100%;
+            max-width: 1100px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background-color: rgba(15, 15, 15, 0.9);
+            border: 1px solid var(--color-primary);
+            border-radius: 20px;
+            padding: 60px 30px 40px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 480px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover { transform: translateY(-5px); }
+
+        .card-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-primary);
+            color: #000000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .card-heading {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .pricing-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pricing-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .pricing-list li::before {
+            content: "•";
+            color: var(--color-primary);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+
+        .pricing-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+
+        .btn-pricing-primary {
+            flex: 2;
+            background-color: transparent;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 15px 20px;
+            font-size: 1rem;
+        }
+
+        .btn-pricing-primary:hover {
+            background-color: var(--color-primary);
+            color: #000;
+        }
+
+        .btn-pricing-secondary {
+            flex: 1;
+            background-color: transparent;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 15px 20px;
+            font-size: 1rem;
+        }
+
+        .btn-pricing-secondary:hover {
+            background-color: #ffffff;
+            color: #000;
+        }
+
+        /* HEADER & FOOTER OVERRIDES */
+        .header-content {
+            position: relative;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+            z-index: 20;
+        }
+
+        .main-footer .footer-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .main-footer .footer-col { width: 100%; justify-content: center; }
+        .main-footer .footer-logo { margin-right: 0; }
+
+        @media (max-width: 900px) {
+            .pricing-section { padding: 100px 20px 40px; height: auto; }
+            .header-content { height: 50px; display: flex; justify-content: flex-end; }
+            .logo img { height: 35px; }
+            .pricing-title { font-size: 2rem; margin-bottom: 40px; }
+            .pricing-grid { flex-direction: column; align-items: center; gap: 50px; }
+            .pricing-card { width: 100%; max-width: 100%; padding: 50px 20px 30px; }
+            .pricing-actions { flex-direction: column; width: 100%; gap: 15px; }
+            .btn-pricing-primary, .btn-pricing-secondary { width: 100%; flex: auto; }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo" aria-label="uganda bet winners home">
+                <img src="images/logo.jpg" alt="uganda bet winners logo" class="logo-img">
+            </a>
+            
+            <nav class="main-nav" aria-label="main navigation" id="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="updates.html" class="nav-link">Updates</a></li>
+                    <li><a href="pricing.html" class="nav-link current">Pricing</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon" aria-label="shopping cart"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+            <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" id="menu-toggle">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="pricing-section">
+            <div class="container">
+                
+                <h1 class="pricing-title">Simple, Honest Pricing</h1>
+
+                <div class="pricing-grid">
+                    
+                    <div class="pricing-card">
+                        <div class="card-badge">Economic Sense</div>
+                        <h2 class="card-heading">For New Members:</h2>
+                        <ul class="pricing-list">
+                            <li>Pay 50% subscription fee before receiving ticket</li>
+                            <li>Pay remaining 50% after games complete</li>
+                            <li>No hidden charges, no surprises</li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="card-badge">Loyalty Perks</div>
+                        <h2 class="card-heading">For Returning Members:</h2>
+                        <ul class="pricing-list">
+                            <li>Special recovery rates for previous losses</li>
+                            <li>Premium VIP access available</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="pricing-actions">
+                    <a href="https://wa.me/256xxxxxxxxx" target="_blank" class="btn btn-pricing-primary btn-clickable">
+                        WhatsApp Us for Today's Price
+                    </a>
+                    <a href="contact.html" class="btn btn-pricing-secondary btn-clickable">
+                        Join Now
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col footer-branding">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="uganda bet winners logo">
+                </div>
+            </div>
+            
+            <div class="footer-col footer-motto">
+                <p>Transparent, Honest, Winning Together</p>
+            </div>
+            
+            <nav class="footer-col footer-nav" aria-label="footer navigation">
+                <ul>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="privacy.html">Privacy policy</a></li>
+                    <li><a href="responsible.html">Responsible gambling</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
